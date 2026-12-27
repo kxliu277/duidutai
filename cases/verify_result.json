@@ -1,0 +1,48 @@
+{
+  "total": 6,
+  "ok": 6,
+  "details": [
+    {
+      "case": "cpca-wholesale-vs-retail",
+      "metric": "新能源乘用车销量（11月）",
+      "quote": "11月新能源乘用车批发销量达到188.2万辆，同比增长10.1%，环比增长5.8%",
+      "matched": true,
+      "snapshot": "cpca_2026_11.txt"
+    },
+    {
+      "case": "cpca-wholesale-vs-retail",
+      "metric": "新能源乘用车销量（11月）",
+      "quote": "11月新能源乘用车市场零售124.6万辆，同比下降5.8%，环比增长11.8%",
+      "matched": true,
+      "snapshot": "cnr_2026_11.txt"
+    },
+    {
+      "case": "cpca-wholesale-vs-retail",
+      "metric": "bridge:export_quote",
+      "quote": "11月新能源乘用车厂商出口55.0万辆，同比增长93.5%，环比下降5.6%",
+      "matched": true,
+      "snapshot": "cpca_2026_11.txt"
+    },
+    {
+      "case": "cpca-wholesale-vs-retail",
+      "metric": "bridge:stock_quote",
+      "quote": "厂商月度国内批发高于国内零售8.9万辆",
+      "matched": true,
+      "snapshot": "cpca_2026_11.txt"
+    },
+    {
+      "case": "cpca-penetration-retail-vs-wholesale",
+      "metric": "新能源渗透率（11月）",
+      "quote": "11月新能源车在国内总体乘用车的零售渗透率72.6%，较去年同期增长13.2个百分点",
+      "matched": true,
+      "snapshot": "cpca_2026_11.txt"
+    },
+    {
+      "case": "cpca-penetration-retail-vs-wholesale",
+      "metric": "新能源渗透率（11月）",
+      "quote": "11月新能源车厂商批发渗透率70.0%，较2025年11月提升13个百分点",
+      "matched": true,
+      "snapshot": "cpca_2026_11.txt"
+    }
+  ]
+}

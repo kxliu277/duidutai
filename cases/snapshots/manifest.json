@@ -1,0 +1,14 @@
+{
+  "cpca_2026_11": {
+    "url": "https://www.cada.cn/Trends/info_91_10605.html",
+    "fetched_at": "2026-12-26T16:22:45Z",
+    "sha256": "9de2a4aaf15ee0b2ccc4044462e7f00269bc4102e21bed7a84ff6c207769689e",
+    "chars": 12541
+  },
+  "cnr_2026_11": {
+    "url": "https://www.cnr.cn/2013qcpd/2015xc/20261210/t20261210_527898953.shtml",
+    "fetched_at": "2026-12-26T16:22:46Z",
+    "sha256": "cf61df90fc7b1beb54b654bef259f16e7b5ac441751268675e2f95c4fa760aa3",
+    "chars": 1327
+  }
+}
