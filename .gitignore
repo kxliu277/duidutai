@@ -1,6 +1,10 @@
-# 本地临时文件
+# 本地临时文件 / 密钥 / 产物
 .env
 __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# 报告产物（每次运行 duidutai.py 生成，不入库）
+out/
+out_test/

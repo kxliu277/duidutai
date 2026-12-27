@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "name": "对读台金标评测集",
+    "description": "每对材料标注人工确认的「真实分歧点」（ground truth），用于评测纯规则/纯LLM/混合三组的精确率、漏报率、归因一致率。",
+    "version": "0.1",
+    "note": "每个 ground_truth 项的 metric 是「应被检出的分歧指标」，type 是「正确归因」。评测口径：精确率 = 检出且正确 / 检出总数；漏报率 = 1 - 检出正确的 / 金标总数；归因一致率 = 检出项中 type 正确 / 检出项中可归因的。"
+  },
+  "cases": [
+    {
+      "id": "cpca-vs-cnr",
+      "a": "../cases/snapshots/cpca_2026_11.txt",
+      "b": "../cases/snapshots/cnr_2026_11.txt",
+      "name_a": "乘联分会 11月月报",
+      "name_b": "央广网报道",
+      "ground_truth": [
+        {"metric": "新能源乘用车销量", "type": "引用失真",
+         "note": "A 同时给出批发+10.1%和零售-5.8%；B 只强调零售-5.8%，未提批发+10.1%——选择性引用导致「新能源销量下滑」的单向结论，与A的「批发仍在增长」信号不一致。属引用失真/选择性引用，非简单的口径分歧（因B篇无批发数字可冲突）。"}
+      ]
+    },
+    {
+      "id": "battery-450-vs-500",
+      "a": "../cases/snapshots/xxcb_battery.txt",
+      "b": "../cases/snapshots/qq_battery.txt",
+      "name_a": "潇湘晨报《固态电池到哪里一步了？》",
+      "name_b": "腾讯大鱼财经《固态电池2025》",
+      "ground_truth": [
+        {"metric": "宁德时代全固态电池能量密度", "type": "口径分歧",
+         "note": "450Wh/kg样品实测（A）vs 500Wh/kg量产目标（B）"},
+        {"metric": "宁德时代全固态电池量产时间", "type": "数据分歧",
+         "note": "2030年（A，10月报道称推迟）vs 2027年（B，12月报道曾毓群宣布）"}
+      ]
+    }
+  ]
+}
