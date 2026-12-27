@@ -1,0 +1,2 @@
+pymupdf>=1.24      # PDF 解析
+httpx>=0.27        # LLM API 调用（可选，混合模式用）
