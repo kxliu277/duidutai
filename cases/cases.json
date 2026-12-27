@@ -2,15 +2,59 @@
   "meta": {
     "name": "对读台 · Duidutai",
     "tagline": "A human-in-the-loop workbench for tracing conflicting claims back to source text",
-    "disclaimer": "Demo 模式：候选分歧卡片来自离线人工标注（gold labels），pipeline/ 可对任意新材料自动复现（需自备模型 key）。工具不替用户下结论，判定由人完成。",
-    "generated_at": "2026-12-27",
+    "disclaimer": "内置 2 个人工金标案例（乘联分会）+ 6 个由 pipeline/run.py 自动抽取、回链校验生成的电池案例（宁德时代固态电池能量密度/量产时间口径对比）。判断依据勾选由确定性规则给建议，最终判定由人完成。",
+    "generated_at": "2026-12-26T17:13:37Z",
     "framework": [
       "同一命题？否 → 假分歧（各说各的）",
       "同一口径？否 → 口径分歧（定义、范围、单位、名义或实际）",
       "同一数据？否 → 数据分歧（来源、样本、时点、测量）",
       "同一方法？否 → 方法分歧（模型、假设、估计）",
       "引用忠实？否 → 引用失真（转引、摘要与正文不一致）"
-    ]
+    ],
+    "decision_rules": {
+      "evidence_options": [
+        {
+          "key": "metric_diff",
+          "label": "指标名不同（量的不是同一个东西）"
+        },
+        {
+          "key": "qualifier_diff",
+          "label": "口径限定词不同（批发/零售、含出口/不含…）"
+        },
+        {
+          "key": "bridge",
+          "label": "存在口径桥（A−B≈C 且 C 在原文出现）"
+        },
+        {
+          "key": "source_diff",
+          "label": "来源/样本不同"
+        },
+        {
+          "key": "period_diff",
+          "label": "统计期/时点不同"
+        },
+        {
+          "key": "unclear",
+          "label": "以上都未看到 → 待核验"
+        }
+      ],
+      "mapping": {
+        "metric_diff": "假分歧",
+        "qualifier_diff": "口径分歧",
+        "bridge": "口径分歧",
+        "source_diff": "数据分歧",
+        "period_diff": "数据分歧",
+        "unclear": "待核验"
+      },
+      "priority": [
+        "metric_diff",
+        "qualifier_diff",
+        "bridge",
+        "source_diff",
+        "period_diff"
+      ],
+      "note": "规则是确定性的：勾选依据后按优先级给出建议标签，用户可覆盖。工具只给建议，不替人拍板。"
+    }
   },
   "cases": [
     {
@@ -98,6 +142,294 @@
         "stock_quote": ""
       },
       "verdict_hint": "同一命题？否——一个说零售、一个说批发，各说各的。差异表里“指标名”这一格已经能看出端倪，无需进入口径桥。此类分歧应判为“假分歧”，直接排除，不消耗后续核对。"
+    },
+    {
+      "id": "run-2030-2027",
+      "title": "宁德时代全固态电池量产时间：2030年还是2027年",
+      "type": "数据分歧",
+      "type_key": "scope",
+      "thesis_a": "材料A称宁德时代全固态电池量产计划推迟至2030年",
+      "thesis_b": "材料B称宁德时代2027年量产全固态电池",
+      "cross_doc": true,
+      "sources": {
+        "a": {
+          "name": "潇湘晨报《固态电池到哪里一步了？》",
+          "author": "",
+          "url": "https://xxcb.cn/details/2q8biSYgB68fb3c278420172344057432.html",
+          "snapshot": "xxcb_battery.txt",
+          "sha256": "8809967019948bab"
+        },
+        "b": {
+          "name": "腾讯大鱼财经《固态电池2025：全固态决战2027》",
+          "author": "",
+          "url": "https://news.qq.com/rain/a/20251231A06Q6B00",
+          "snapshot": "qq_battery.txt",
+          "sha256": "a45bbd437788de9b"
+        }
+      },
+      "rows": [
+        {
+          "metric": "宁德时代全固态电池量产时间",
+          "a_value": "2030 年",
+          "a_change": "",
+          "a_quote": "量产计划推迟至 2030 年",
+          "a_scope": "未明确",
+          "b_value": "2027年",
+          "b_change": "",
+          "b_quote": "2027年量产全固态电池，指标定为能量密度500Wh/kg、15分钟快充80%",
+          "b_scope": "未明确"
+        }
+      ],
+      "bridge": {
+        "label": "",
+        "formula": "",
+        "detail": "",
+        "export_quote": "",
+        "stock_quote": ""
+      },
+      "gold_label": "数据分歧",
+      "gold_evidence": [],
+      "verdict_hint": "两文对同一企业同一产品的量产年份给出不同数字，需回原文核对是量产/装车/中试等阶段口径不同，还是信息源时点不同（A为10月报道，B为12月复盘）。"
+    },
+    {
+      "id": "run-450wh-kg-500wh-kg",
+      "title": "宁德时代全固态电池能量密度：450Wh/kg样品还是500Wh/kg指标",
+      "type": "口径分歧",
+      "type_key": "scope",
+      "thesis_a": "材料A称宁德时代20Ah样品能量密度达450Wh/kg",
+      "thesis_b": "材料B称宁德时代2027年量产指标定为500Wh/kg",
+      "cross_doc": true,
+      "sources": {
+        "a": {
+          "name": "潇湘晨报《固态电池到哪里一步了？》",
+          "author": "",
+          "url": "https://xxcb.cn/details/2q8biSYgB68fb3c278420172344057432.html",
+          "snapshot": "xxcb_battery.txt",
+          "sha256": "8809967019948bab"
+        },
+        "b": {
+          "name": "腾讯大鱼财经《固态电池2025：全固态决战2027》",
+          "author": "",
+          "url": "https://news.qq.com/rain/a/20251231A06Q6B00",
+          "snapshot": "qq_battery.txt",
+          "sha256": "a45bbd437788de9b"
+        }
+      },
+      "rows": [
+        {
+          "metric": "宁德时代全固态电池能量密度",
+          "a_value": "450Wh/kg",
+          "a_change": "",
+          "a_quote": "20Ah 样品能量密度达 450Wh/kg",
+          "a_scope": "20Ah 样品",
+          "b_value": "500Wh/kg",
+          "b_change": "",
+          "b_quote": "指标定为能量密度500Wh/kg",
+          "b_scope": "2027年量产指标"
+        }
+      ],
+      "bridge": {
+        "label": "",
+        "formula": "",
+        "detail": "",
+        "export_quote": "",
+        "stock_quote": ""
+      },
+      "gold_label": "口径分歧",
+      "gold_evidence": [],
+      "verdict_hint": "450Wh/kg是现有样品实测值，500Wh/kg是2027年量产目标值，属阶段/口径差异，核对时需区分样品与量产指标。"
+    },
+    {
+      "id": "run-2027-2028-2027",
+      "title": "丰田全固态电池量产时间：2027-2028年还是2027年装车",
+      "type": "口径分歧",
+      "type_key": "scope",
+      "thesis_a": "材料A称丰田全固态电池计划2027-2028年量产",
+      "thesis_b": "材料B称丰田2027年装车计划",
+      "cross_doc": true,
+      "sources": {
+        "a": {
+          "name": "潇湘晨报《固态电池到哪里一步了？》",
+          "author": "",
+          "url": "https://xxcb.cn/details/2q8biSYgB68fb3c278420172344057432.html",
+          "snapshot": "xxcb_battery.txt",
+          "sha256": "8809967019948bab"
+        },
+        "b": {
+          "name": "腾讯大鱼财经《固态电池2025：全固态决战2027》",
+          "author": "",
+          "url": "https://news.qq.com/rain/a/20251231A06Q6B00",
+          "snapshot": "qq_battery.txt",
+          "sha256": "a45bbd437788de9b"
+        }
+      },
+      "rows": [
+        {
+          "metric": "丰田全固态电池时间表",
+          "a_value": "2027-2028年",
+          "a_change": "",
+          "a_quote": "全固态电池计划2027-2028年量产",
+          "a_scope": "量产",
+          "b_value": "2027年",
+          "b_change": "",
+          "b_quote": "丰田 联合日本经产省宣告2027年装车计划，并建成首条试产线",
+          "b_scope": "装车计划"
+        }
+      ],
+      "bridge": {
+        "label": "",
+        "formula": "",
+        "detail": "",
+        "export_quote": "",
+        "stock_quote": ""
+      },
+      "gold_label": "口径分歧",
+      "gold_evidence": [],
+      "verdict_hint": "A说的是量产年份区间，B说的是装车计划年份，二者阶段口径不同，需核对原文对“量产”与“装车”的定义。"
+    },
+    {
+      "id": "run-1200",
+      "title": "奔驰全固态电池测试车续航：超1200公里是否一致",
+      "type": "假分歧",
+      "type_key": "scope",
+      "thesis_a": "材料A称奔驰Solstice电池测试车单次充电续航超过1200公里",
+      "thesis_b": "材料B称奔驰EQS原型车真实续航超1200公里",
+      "cross_doc": true,
+      "sources": {
+        "a": {
+          "name": "潇湘晨报《固态电池到哪里一步了？》",
+          "author": "",
+          "url": "https://xxcb.cn/details/2q8biSYgB68fb3c278420172344057432.html",
+          "snapshot": "xxcb_battery.txt",
+          "sha256": "8809967019948bab"
+        },
+        "b": {
+          "name": "腾讯大鱼财经《固态电池2025：全固态决战2027》",
+          "author": "",
+          "url": "https://news.qq.com/rain/a/20251231A06Q6B00",
+          "snapshot": "qq_battery.txt",
+          "sha256": "a45bbd437788de9b"
+        }
+      },
+      "rows": [
+        {
+          "metric": "奔驰全固态电池测试车单次充电续航",
+          "a_value": "1200公里",
+          "a_change": "",
+          "a_quote": "测试车单次充电续航超过了1200公里",
+          "a_scope": "测试车",
+          "b_value": "1200公里",
+          "b_change": "",
+          "b_quote": "真实续航超1200公里",
+          "b_scope": "真实路测"
+        }
+      ],
+      "bridge": {
+        "label": "",
+        "formula": "",
+        "detail": "",
+        "export_quote": "",
+        "stock_quote": ""
+      },
+      "gold_label": "假分歧",
+      "gold_evidence": [],
+      "verdict_hint": "两文数值一致（均超1200公里），但A称Solstice电池、B称EQS原型车，需核对是否为同一测试车/同一电池方案，避免误判为分歧。"
+    },
+    {
+      "id": "run-90",
+      "title": "国轩高科全固态电池中试线良品率：90%是否一致",
+      "type": "假分歧",
+      "type_key": "scope",
+      "thesis_a": "材料A称国轩高科金石电池中试线良品率已达90%",
+      "thesis_b": "材料B称国轩高科中试线贯通良品率达90%",
+      "cross_doc": true,
+      "sources": {
+        "a": {
+          "name": "潇湘晨报《固态电池到哪里一步了？》",
+          "author": "",
+          "url": "https://xxcb.cn/details/2q8biSYgB68fb3c278420172344057432.html",
+          "snapshot": "xxcb_battery.txt",
+          "sha256": "8809967019948bab"
+        },
+        "b": {
+          "name": "腾讯大鱼财经《固态电池2025：全固态决战2027》",
+          "author": "",
+          "url": "https://news.qq.com/rain/a/20251231A06Q6B00",
+          "snapshot": "qq_battery.txt",
+          "sha256": "a45bbd437788de9b"
+        }
+      },
+      "rows": [
+        {
+          "metric": "国轩高科中试线良品率",
+          "a_value": "90%",
+          "a_change": "",
+          "a_quote": "中试线良品率已达到90%",
+          "a_scope": "中试线",
+          "b_value": "90%",
+          "b_change": "",
+          "b_quote": "国轩高科宣布中试线贯通，良品率达90%",
+          "b_scope": "中试线"
+        }
+      ],
+      "bridge": {
+        "label": "",
+        "formula": "",
+        "detail": "",
+        "export_quote": "",
+        "stock_quote": ""
+      },
+      "gold_label": "假分歧",
+      "gold_evidence": [],
+      "verdict_hint": "两文数值一致，属同一事实的不同表述，核对时确认是否为同一中试线即可。"
+    },
+    {
+      "id": "run-2027-2027-2028",
+      "title": "全固态电池量产时间共识：2027年还是2027-2028年",
+      "type": "口径分歧",
+      "type_key": "scope",
+      "thesis_a": "材料A称丰田2027-2028年量产、本田2030年后量产，未提全球2027共识",
+      "thesis_b": "材料B称全球产业链2025年达成2027年量产共识",
+      "cross_doc": true,
+      "sources": {
+        "a": {
+          "name": "潇湘晨报《固态电池到哪里一步了？》",
+          "author": "",
+          "url": "https://xxcb.cn/details/2q8biSYgB68fb3c278420172344057432.html",
+          "snapshot": "xxcb_battery.txt",
+          "sha256": "8809967019948bab"
+        },
+        "b": {
+          "name": "腾讯大鱼财经《固态电池2025：全固态决战2027》",
+          "author": "",
+          "url": "https://news.qq.com/rain/a/20251231A06Q6B00",
+          "snapshot": "qq_battery.txt",
+          "sha256": "a45bbd437788de9b"
+        }
+      },
+      "rows": [
+        {
+          "metric": "全固态电池量产时间",
+          "a_value": "2027-2028年",
+          "a_change": "",
+          "a_quote": "全固态电池计划2027-2028年量产",
+          "a_scope": "丰田",
+          "b_value": "2027年",
+          "b_change": "",
+          "b_quote": "全球产业链在2025年达成了罕见的共识：2027年",
+          "b_scope": "全球产业链"
+        }
+      ],
+      "bridge": {
+        "label": "",
+        "formula": "",
+        "detail": "",
+        "export_quote": "",
+        "stock_quote": ""
+      },
+      "gold_label": "口径分歧",
+      "gold_evidence": [],
+      "verdict_hint": "A列举的是个别企业时间表（含2027-2028、2030年后），B概括为全球2027共识，属个体与整体口径差异，需核对B的“共识”是否涵盖A所列企业。"
     }
   ]
 }
